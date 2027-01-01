@@ -72,7 +72,11 @@ alter table public.reviews enable row level security;
 alter table public.favorites enable row level security;
 
 create policy "profiles read own" on public.profiles for select using (auth.uid() = id or public.is_admin());
+drop policy if exists "profiles update own name" on public.profiles;
 create policy "profiles update own name" on public.profiles for update using (auth.uid() = id) with check (auth.uid() = id);
+-- Members may edit their display name, but must never grant themselves admin privileges.
+revoke update on public.profiles from anon, authenticated;
+grant update (display_name) on public.profiles to authenticated;
 create policy "public read published vehicles" on public.vehicles for select using (published or public.is_admin());
 create policy "admin manage vehicles" on public.vehicles for all using (public.is_admin()) with check (public.is_admin());
 create policy "public read media for published vehicles" on public.vehicle_media for select using (
