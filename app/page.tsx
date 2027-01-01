@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Bmw3DViewer from "../components/Bmw3DViewer";
 
 type Car = {
@@ -51,6 +51,27 @@ export default function Home() {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
   const [favorites, setFavorites] = useState<string[]>([]);
+  const [favoritesReady, setFavoritesReady] = useState(false);
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("bmw-district-favorites");
+      if (saved) {
+        const parsed: unknown = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.every(item => typeof item === "string")) setFavorites(parsed);
+      }
+    } catch {
+      // Ignore unavailable storage or malformed saved data.
+    }
+    setFavoritesReady(true);
+  }, []);
+  useEffect(() => {
+    if (!favoritesReady) return;
+    try {
+      window.localStorage.setItem("bmw-district-favorites", JSON.stringify(favorites));
+    } catch {
+      // Favorites remain usable for the current session when storage is blocked.
+    }
+  }, [favorites, favoritesReady]);
   const [compare, setCompare] = useState<string[]>([]);
   const [details, setDetails] = useState<Car | null>(null);
   const [showCompare, setShowCompare] = useState(false);
