@@ -74,6 +74,8 @@ export default function Home() {
   }, [favorites, favoritesReady]);
   const [compare, setCompare] = useState<string[]>([]);
   const [details, setDetails] = useState<Car | null>(null);
+  const [selectedCarId, setSelectedCarId] = useState("m4-f82");
+  const selectedCar = cars.find(car => car.id === selectedCarId) ?? cars[1];
   const [showCompare, setShowCompare] = useState(false);
   const fa = language === "FA";
   const copy = {
@@ -97,8 +99,8 @@ export default function Home() {
     favorite: fa ? "ذخیره" : "SAVE", compare: fa ? "مقایسه" : "COMPARE",
     compareNow: fa ? "مقایسه مدل‌های انتخاب‌شده" : "COMPARE SELECTED MODELS",
     compareHint: fa ? "برای مقایسه، دو مدل را انتخاب کن." : "Select two or three models to compare.",
-    about3d: fa ? "مدل سه‌بعدی BMW M4 Competition" : "BMW M4 COMPETITION · 3D VIEWER",
-    about3dText: fa ? "این مدل سه‌بعدی مربوط به M4 است و نمایندهٔ مدل‌های دیگر نیست." : "This 3D asset represents an M4; it does not switch between the other vehicles.",
+    about3d: fa ? "پارکینگ سه‌بعدی BMW" : "BMW INTERACTIVE 3D GARAGE",
+    about3dText: fa ? "خودرو را انتخاب کن؛ مدل سه‌بعدی، تصویر و مشخصات هم‌زمان هماهنگ می‌شوند." : "Choose a car. Its 3D model, photo and specifications stay in sync.",
     footer: fa ? "یک پروژهٔ مستقل علاقه‌مندان BMW؛ بدون وابستگی به BMW AG." : "An independent BMW enthusiast project. Not affiliated with BMW AG."
   };
   const visibleCars = useMemo(() => cars.filter(car => {
@@ -139,8 +141,30 @@ export default function Home() {
 
       <section className="showcase-3d" id="3d-showcase">
         <div className="section-heading"><div><span className="section-label">{copy.about3d}</span><h2>{fa ? "از هر زاویه بررسی کن." : "MEET THE MACHINE."}</h2></div><span className="car-count">360° / 3D</span></div>
-        <Bmw3DViewer />
-        <p className="model-credit">{copy.about3dText} · <a href="https://sketchfab.com/3d-models/bmw-m4-competition-m-package-5c0a2dafb1ad408d9fc9eeef9aee531b" target="_blank" rel="noreferrer">3D model source</a></p>
+        <div className="garage-3d-picker" role="group" aria-label={fa ? "انتخاب خودرو برای نمایش سه‌بعدی" : "Choose a car for the 3D viewer"}>
+          {cars.map(car => <button key={car.id} className={selectedCarId === car.id ? "garage-car-choice active" : "garage-car-choice"} onClick={() => { setSelectedCarId(car.id); setDetails(null); }} aria-pressed={selectedCarId === car.id}>
+            <img src={car.image} alt="" /><span>{car.name} <b>{car.generation}</b></span>
+          </button>)}
+        </div>
+        <div className="selected-car-layout">
+          <div className="selected-car-viewer"><Bmw3DViewer carId={selectedCar.id} /></div>
+          <article className="selected-car-description">
+            <img src={selectedCar.image} alt={selectedCar.name + " " + selectedCar.generation} />
+            <span className="section-label">{selectedCar.generation} · {selectedCar.years}</span>
+            <h3>{selectedCar.name} {selectedCar.generation}</h3>
+            <p>{fa ? selectedCar.fa : selectedCar.en}</p>
+            <div className="car-specs">
+              <div><small>{copy.power}</small><strong>{selectedCar.power}</strong></div>
+              <div><small>{fa ? "گشتاور" : "TORQUE"}</small><strong>{selectedCar.torque}</strong></div>
+              <div><small>{copy.engine}</small><strong>{selectedCar.engine}</strong></div>
+              <div><small>{fa ? "انتقال قدرت" : "DRIVETRAIN"}</small><strong>{selectedCar.drive}</strong></div>
+              <div><small>{fa ? "گیربکس" : "TRANSMISSION"}</small><strong>{selectedCar.gearbox}</strong></div>
+              <div><small>{fa ? "نوع بدنه" : "BODY STYLE"}</small><strong>{selectedCar.body}</strong></div>
+            </div>
+            <a className="image-credit" href={selectedCar.imageSource} target="_blank" rel="noreferrer">Photo: {selectedCar.imageCredit}</a>
+          </article>
+        </div>
+        <p className="model-credit">{copy.about3dText} · <a href="https://sketchfab.com/3d-models/bmw-m3-f80-7be23191bef447f68133afbf63f1e669" target="_blank" rel="noreferrer">M3 F80 3D source</a> · <a href="https://sketchfab.com/3d-models/bmw-m4-f82-5d392c37794441d19c65fb1a5acbb19e" target="_blank" rel="noreferrer">M4 F82 3D source</a> · <a href="https://sketchfab.com/3d-models/2018-bmw-m5-f90-5478e978bd634337adc8e3dc413fbfa3" target="_blank" rel="noreferrer">M5 F90 3D source</a>. Models credited to their respective Sketchfab creators under CC Attribution.</p>
       </section>
 
       <section className="cars-section" id="cars">
@@ -174,7 +198,7 @@ export default function Home() {
                   <div><small>{copy.years}</small><strong>{car.years}</strong></div>
                 </div>
                 <div className="card-actions">
-                  <button className="details-link" onClick={() => setDetails(car)}>{copy.details} ↗</button>
+                  <button className="details-link" onClick={() => { setSelectedCarId(car.id); setDetails(car); }}>{copy.details} ↗</button><button className="details-link" onClick={() => { setSelectedCarId(car.id); document.getElementById("3d-showcase")?.scrollIntoView({ behavior: "smooth" }); }}>{fa ? "نمایش سه‌بعدی" : "VIEW IN 3D"} ↗</button>
                   <button className={favorites.includes(car.id) ? "icon-action active" : "icon-action"} onClick={() => toggleList(car.id, favorites, setFavorites)} aria-pressed={favorites.includes(car.id)}>{favorites.includes(car.id) ? "♥" : "♡"} {copy.favorite}</button>
                   <button className={compare.includes(car.id) ? "icon-action active" : "icon-action"} onClick={() => toggleList(car.id, compare, setCompare, 3)} aria-pressed={compare.includes(car.id)}>⇄ {copy.compare}</button>
                 </div>
@@ -203,6 +227,7 @@ export default function Home() {
         <section className="details-modal" role="dialog" aria-modal="true" aria-label={details.name + " " + details.generation} onClick={event => event.stopPropagation()}>
           <button className="modal-close" onClick={() => setDetails(null)} aria-label="Close">×</button>
           <img src={details.image} alt={details.name + " " + details.generation} />
+          <Bmw3DViewer carId={details.id} />
           <span className="section-label">{details.generation} · {details.years}</span>
           <h2>{details.name} {details.generation}</h2>
           <p>{fa ? details.fa : details.en}</p>
