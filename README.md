@@ -9,7 +9,7 @@ BMW District is an independent BMW enthusiast frontend built with Next.js 14, Re
 - Model search and body-style filters
 - Technical-specification detail dialogs
 - Side-by-side comparison of up to three models
-- In-session favorites (not saved to an account or database)
+- Browser-persisted favorites (saved on the current device, not synced to an account)
 - One interactive BMW M4 3D viewer
 - Photo-source and license links on vehicle cards
 
