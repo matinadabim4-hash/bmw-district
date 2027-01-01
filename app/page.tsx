@@ -41,14 +41,14 @@ export default function Home() {
   const fa = language === "FA";
 
   return (
-    <main dir={fa ? "rtl" : "ltr"}>
+    <main dir="ltr" lang={fa ? "fa" : "en"}>
       <header className="navbar">
         <a href="#" className="logo">
           BMW<span> DISTRICT</span>
           <small>THE ULTIMATE BMW COMMUNITY</small>
         </a>
 
-        <nav>
+        <nav dir={fa ? "rtl" : "ltr"}>
           <a href="#home">{fa ? "خانه" : "Home"}</a>
           <a href="#cars">{fa ? "خودروها" : "Cars"}</a>
           <a href="#about">{fa ? "درباره ما" : "About"}</a>
@@ -76,7 +76,7 @@ export default function Home() {
             A LEGACY.
           </h1>
 
-          <p>
+          <p dir={fa ? "rtl" : "ltr"}>
             {fa
               ? "دنیای بی‌ام‌و؛ از مهندسی و تاریخچه تا بررسی تخصصی و مشخصات فنی."
               : "Explore the engineering, history and performance behind every BMW."}
