@@ -1,53 +1,22 @@
 "use client";
 
-import { Suspense } from "react";
-import { Canvas } from "@react-three/fiber";
-import { Bounds, Center, Environment, OrbitControls, useGLTF } from "@react-three/drei";
+type CarId = "m3-f80" | "m4-f82" | "m5-f90";
 
-const MODEL_URL =
-  "https://raw.githubusercontent.com/coopercodes/bmwGLB/main/bmw_m4_competition_m_package.glb";
+const MODELS: Record<CarId, { uid: string; title: string }> = {
+  "m3-f80": { uid: "7be23191bef447f68133afbf63f1e669", title: "BMW M3 F80" },
+  "m4-f82": { uid: "5d392c37794441d19c65fb1a5acbb19e", title: "BMW M4 F82" },
+  "m5-f90": { uid: "5478e978bd634337adc8e3dc413fbfa3", title: "BMW M5 F90" },
+};
 
-function CarModel() {
-  const { scene } = useGLTF(MODEL_URL);
+export default function Bmw3DViewer({ carId }: { carId: CarId }) {
+  const model = MODELS[carId];
+  const src = "https://sketchfab.com/models/" + model.uid + "/embed?autostart=1&preload=1&ui_theme=dark";
   return (
-    <Bounds fit clip observe margin={1.35}>
-      <Center>
-        <primitive object={scene} />
-      </Center>
-    </Bounds>
-  );
-}
-
-function LoadingState() {
-  return <div className="viewer-loading">LOADING 3D MODEL…</div>;
-}
-
-export default function Bmw3DViewer() {
-  return (
-    <div className="bmw-3d-canvas">
-      <Canvas camera={{ position: [4, 2.4, 5], fov: 38 }} dpr={[1, 1.6]}>
-        <color attach="background" args={["#090d14"]} />
-        <ambientLight intensity={1.4} />
-        <directionalLight position={[5, 6, 5]} intensity={2.2} />
-        <Suspense fallback={null}>
-          <CarModel />
-          <Environment preset="city" />
-        </Suspense>
-        <OrbitControls
-          makeDefault
-          autoRotate
-          autoRotateSpeed={0.7}
-          enablePan={false}
-          minDistance={2.5}
-          maxDistance={9}
-          minPolarAngle={Math.PI / 3.4}
-          maxPolarAngle={Math.PI / 2}
-        />
-      </Canvas>
-      <div className="viewer-hint">DRAG TO ROTATE · SCROLL TO ZOOM</div>
-      <noscript><LoadingState /></noscript>
+    <div className="bmw-3d-canvas" key={carId}>
+      <iframe title={model.title + " interactive 3D model"} src={src}
+        allow="autoplay; fullscreen; xr-spatial-tracking" allowFullScreen loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade" />
+      <div className="viewer-hint">DRAG TO ROTATE · SCROLL TO ZOOM · INTERACTIVE 3D</div>
     </div>
   );
 }
-
-useGLTF.preload(MODEL_URL);
