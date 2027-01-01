@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import Bmw3DViewer from "../components/Bmw3DViewer";
 
 const cars = [
   {
