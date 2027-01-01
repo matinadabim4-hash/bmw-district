@@ -16,8 +16,8 @@ const cars: Car[] = [
     body: "4-door sedan", power: "431 hp", torque: "550 Nm",
     engine: "3.0L S55 Twin-Turbo I6", drive: "Rear-wheel drive",
     gearbox: "6-speed manual / 7-speed M DCT",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/2017_BMW_M3_%28F80%29_sedan_%282018-08-31%29_01.jpg/1280px-2017_BMW_M3_%28F80%29_sedan_%282018-08-31%29_01.jpg",
-    imageCredit: "EurovisionNim · CC BY-SA", imageSource: "https://commons.wikimedia.org/wiki/File:2017_BMW_M3_(F80)_sedan_(2018-08-31)_01.jpg",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/The_frontview_of_BMW_M3_%28F80%29.jpg/1280px-The_frontview_of_BMW_M3_%28F80%29.jpg",
+    imageCredit: "Tokumeigakarinoaoshima · CC BY-SA 4.0", imageSource: "https://commons.wikimedia.org/wiki/File:The_frontview_of_BMW_M3_(F80).jpg",
     badge: "THE SPORT SEDAN",
     en: "The F80 M3 brings the S55 twin-turbo straight-six into a four-door performance sedan: track focus with everyday practicality.",
     fa: "نسل F80 از M3، پیشرانهٔ شش‌سیلندر خطی S55 توئین‌توربو را در قالب یک سدان چهاردر اسپرت ارائه می‌کند؛ ترکیبی از توانایی پیست و استفادهٔ روزمره."
@@ -39,7 +39,7 @@ const cars: Car[] = [
     engine: "4.4L S63 Twin-Turbo V8", drive: "M xDrive AWD",
     gearbox: "8-speed M Steptronic",
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/BMW_M5_%28F90%29_IMG_4432.jpg/1280px-BMW_M5_%28F90%29_IMG_4432.jpg",
-    imageCredit: "Wikimedia Commons · CC BY-SA", imageSource: "https://commons.wikimedia.org/wiki/File:BMW_M5_(F90)_IMG_4432.jpg",
+    imageCredit: "Alexander Migl · CC BY-SA 4.0", imageSource: "https://commons.wikimedia.org/wiki/File:BMW_M5_(F90)_IMG_4432.jpg",
     badge: "THE SUPER SEDAN",
     en: "The F90 M5 combines a twin-turbo V8 with M xDrive, delivering high-speed grand touring with all-weather traction.",
     fa: "نسل F90 از M5 با موتور V8 توئین‌توربو و سامانهٔ M xDrive، عملکرد یک سوپرسدان سریع را با چسبندگی چهارچرخ ترکیب می‌کند."
