@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Bmw3DViewer from "../components/Bmw3DViewer";
 
 type Car = {
-  id: string; name: string; generation: string; years: string; body: string;
+  id: "m3-f80" | "m4-f82" | "m5-f90"; name: string; generation: string; years: string; body: string;
   power: string; torque: string; engine: string; drive: string; gearbox: string;
   image: string; imageCredit: string; imageSource: string; badge: string;
   en: string; fa: string;
