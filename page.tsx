@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Header } from "@/components/Header";
+import { Header } from "./Header";
 export default function AdminPage() {
   return <><Header/><main className="container min-h-screen py-16"><div className="text-xs font-bold tracking-[.3em] text-blue-400">CONTROL CENTER</div><h1 className="mt-4 text-5xl font-black">ADMIN<span className="text-blue-400">.</span></h1><div className="mt-8 max-w-2xl rounded-2xl border border-amber-400/20 bg-amber-400/[.06] p-6"><h2 className="font-bold text-amber-200">Setup required before production</h2><p className="mt-3 text-sm leading-7 text-slate-300">This starter includes the database schema and access policies, but this route is not yet an authenticated CRUD dashboard. Before public deployment, add Supabase Auth, enforce an admin role server-side, and build create/edit/upload forms. Do not expose the service-role key in browser code.</p><Link href="/docs/setup" className="mt-5 inline-block font-bold text-blue-300">Read setup guide ↗</Link></div><div className="mt-8 grid gap-4 md:grid-cols-3">{["Vehicles & generations","Media library","Reviews & articles"].map(t=><div key={t} className="rounded-xl border border-white/10 bg-[#10151d] p-6"><div className="font-bold">{t}</div><div className="mt-2 text-xs text-slate-500">Planned management module</div></div>)}</div></main></>;
 }
