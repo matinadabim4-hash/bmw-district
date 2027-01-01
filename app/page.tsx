@@ -1,181 +1,194 @@
-
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Bmw3DViewer from "../components/Bmw3DViewer";
 
-const cars = [
+type Car = {
+  id: string; name: string; generation: string; years: string; body: string;
+  power: string; torque: string; engine: string; drive: string; gearbox: string;
+  image: string; imageCredit: string; imageSource: string; badge: string;
+  en: string; fa: string;
+};
+
+const cars: Car[] = [
   {
-    name: "BMW M4 F82",
-    subtitle: "The Pure M Experience",
-    year: "2014 — 2020",
-    power: "431 HP",
-    engine: "3.0L S55",
-    image:
-      "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1000",
-    tag: "M LEGEND",
+    id: "m3-f80", name: "BMW M3", generation: "F80", years: "2014–2018",
+    body: "4-door sedan", power: "431 hp", torque: "550 Nm",
+    engine: "3.0L S55 Twin-Turbo I6", drive: "Rear-wheel drive",
+    gearbox: "6-speed manual / 7-speed M DCT",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/2017_BMW_M3_%28F80%29_sedan_%282018-08-31%29_01.jpg/1280px-2017_BMW_M3_%28F80%29_sedan_%282018-08-31%29_01.jpg",
+    imageCredit: "EurovisionNim · CC BY-SA", imageSource: "https://commons.wikimedia.org/wiki/File:2017_BMW_M3_(F80)_sedan_(2018-08-31)_01.jpg",
+    badge: "THE SPORT SEDAN",
+    en: "The F80 M3 brings the S55 twin-turbo straight-six into a four-door performance sedan: track focus with everyday practicality.",
+    fa: "نسل F80 از M3، پیشرانهٔ شش‌سیلندر خطی S55 توئین‌توربو را در قالب یک سدان چهاردر اسپرت ارائه می‌کند؛ ترکیبی از توانایی پیست و استفادهٔ روزمره."
   },
   {
-    name: "BMW M3 F80",
-    subtitle: "Born for the Track",
-    year: "2014 — 2018",
-    power: "431 HP",
-    engine: "3.0L S55",
-    image:
-      "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1000",
-    tag: "M POWER",
+    id: "m4-f82", name: "BMW M4", generation: "F82", years: "2014–2020",
+    body: "2-door coupe", power: "431 hp", torque: "550 Nm",
+    engine: "3.0L S55 Twin-Turbo I6", drive: "Rear-wheel drive",
+    gearbox: "6-speed manual / 7-speed M DCT",
+    image: "https://upload.wikimedia.org/wikipedia/commons/b/b9/2015_BMW_M4_%28F82%29_coupe_%2824220553394%29.jpg",
+    imageCredit: "Michael Barera · CC BY-SA", imageSource: "https://commons.wikimedia.org/wiki/File:2015_BMW_M4_(F82)_coupe_(24220553394).jpg",
+    badge: "THE M COUPE",
+    en: "The F82 M4 is the two-door counterpart to the F80 M3, sharing its S55 powertrain but wearing a distinct coupe body.",
+    fa: "نسل F82 از M4 همزاد کوپهٔ M3 F80 است؛ قوای محرکهٔ مشترک دارند اما بدنهٔ دودر و تناسبات متفاوتی ارائه می‌دهد."
   },
   {
-    name: "BMW M5 F90",
-    subtitle: "Business Meets Performance",
-    year: "2017 — 2023",
-    power: "600 HP",
-    engine: "4.4L V8",
-    image:
-      "https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=1000",
-    tag: "SUPER SEDAN",
-  },
+    id: "m5-f90", name: "BMW M5", generation: "F90", years: "2017–2023",
+    body: "4-door sports sedan", power: "600 hp", torque: "750 Nm",
+    engine: "4.4L S63 Twin-Turbo V8", drive: "M xDrive AWD",
+    gearbox: "8-speed M Steptronic",
+    image: "https://upload.wikimedia.org/wikipedia/commons/2/2b/BMW_M5_%28F90%29_IMG_4432.jpg",
+    imageCredit: "Wikimedia Commons · CC BY-SA", imageSource: "https://commons.wikimedia.org/wiki/File:BMW_M5_(F90)_IMG_4432.jpg",
+    badge: "THE SUPER SEDAN",
+    en: "The F90 M5 combines a twin-turbo V8 with M xDrive, delivering high-speed grand touring with all-weather traction.",
+    fa: "نسل F90 از M5 با موتور V8 توئین‌توربو و سامانهٔ M xDrive، عملکرد یک سوپرسدان سریع را با چسبندگی چهارچرخ ترکیب می‌کند."
+  }
 ];
 
 export default function Home() {
   const [language, setLanguage] = useState<"EN" | "FA">("EN");
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState("all");
+  const [favorites, setFavorites] = useState<string[]>([]);
+  const [compare, setCompare] = useState<string[]>([]);
+  const [details, setDetails] = useState<Car | null>(null);
+  const [showCompare, setShowCompare] = useState(false);
   const fa = language === "FA";
+  const copy = {
+    navHome: fa ? "خانه" : "Home", navCars: fa ? "خودروها" : "Models",
+    navAbout: fa ? "درباره" : "About", explore: fa ? "مشاهده مدل‌ها" : "EXPLORE THE LINEUP",
+    heroEyebrow: fa ? "مرجع علاقه‌مندان BMW" : "THE BMW ENTHUSIAST DESTINATION",
+    heroLine1: fa ? "فراتر از یک" : "MORE THAN",
+    heroLine2: fa ? "خودرو؛ یک میراث." : "A MACHINE.",
+    heroLine3: fa ? "میراث مهندسی." : "A LEGACY.",
+    heroText: fa ? "نسل‌ها، مهندسی، مشخصات فنی و داستان خودروهای BMW را دقیق‌تر بشناس." : "Explore BMW generations, engineering, technical specifications and the stories behind the machines.",
+    introTitle: fa ? "برای عشق به رانندگی ساخته شده." : "BUILT AROUND THE LOVE OF DRIVING.",
+    introText: fa ? "BMW District یک پایگاه مستقل برای شناخت نسل‌ها، تفاوت مدل‌ها و جزئیات فنی خودروهای BMW است." : "BMW District is an independent enthusiast guide to BMW generations, model differences and technical details.",
+    lineup: fa ? "مدل‌ها را کشف کن" : "EXPLORE THE LINEUP",
+    search: fa ? "جست‌وجوی مدل یا کد اتاق..." : "Search model or chassis code…",
+    all: fa ? "همه مدل‌ها" : "All models",
+    sedan: fa ? "سدان" : "Sedans",
+    coupe: fa ? "کوپه" : "Coupes",
+    noResults: fa ? "مدلی با این جست‌وجو پیدا نشد." : "No models match your search.",
+    power: fa ? "قدرت" : "POWER", engine: fa ? "موتور" : "ENGINE",
+    years: fa ? "سال تولید" : "PRODUCTION", details: fa ? "مشخصات کامل" : "FULL SPECS",
+    favorite: fa ? "ذخیره" : "SAVE", compare: fa ? "مقایسه" : "COMPARE",
+    compareNow: fa ? "مقایسه مدل‌های انتخاب‌شده" : "COMPARE SELECTED MODELS",
+    compareHint: fa ? "برای مقایسه، دو مدل را انتخاب کن." : "Select two or three models to compare.",
+    about3d: fa ? "مدل سه‌بعدی BMW M4 Competition" : "BMW M4 COMPETITION · 3D VIEWER",
+    about3dText: fa ? "این مدل سه‌بعدی مربوط به M4 است و نمایندهٔ مدل‌های دیگر نیست." : "This 3D asset represents an M4; it does not switch between the other vehicles.",
+    footer: fa ? "یک پروژهٔ مستقل علاقه‌مندان BMW؛ بدون وابستگی به BMW AG." : "An independent BMW enthusiast project. Not affiliated with BMW AG."
+  };
+  const visibleCars = useMemo(() => cars.filter(car => {
+    const matchesQuery = (car.name + " " + car.generation + " " + car.body).toLowerCase().includes(query.toLowerCase());
+    const matchesFilter = filter === "all" || (filter === "sedan" ? car.body.includes("sedan") : car.body.includes("coupe"));
+    return matchesQuery && matchesFilter;
+  }), [query, filter]);
+  const toggleList = (id: string, list: string[], setter: (next: string[]) => void, limit?: number) => {
+    if (list.includes(id)) setter(list.filter(item => item !== id));
+    else if (!limit || list.length < limit) setter([...list, id]);
+  };
+  const selectedCars = cars.filter(car => compare.includes(car.id));
 
   return (
-    <main dir="ltr" lang={fa ? "fa" : "en"}>
+    <main dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"}>
       <header className="navbar">
-        <a href="#" className="logo">
-          BMW<span> DISTRICT</span>
-          <small>THE ULTIMATE BMW COMMUNITY</small>
-        </a>
-
-        <nav dir={fa ? "rtl" : "ltr"}>
-          <a href="#home">{fa ? "خانه" : "Home"}</a>
-          <a href="#cars">{fa ? "خودروها" : "Cars"}</a>
-          <a href="#about">{fa ? "درباره ما" : "About"}</a>
+        <a href="#home" className="logo">BMW<span> DISTRICT</span><small>THE ULTIMATE BMW COMMUNITY</small></a>
+        <nav>
+          <a href="#home">{copy.navHome}</a><a href="#cars">{copy.navCars}</a><a href="#about">{copy.navAbout}</a>
         </nav>
-
-        <button
-          className="language"
-          onClick={() => setLanguage(fa ? "EN" : "FA")}
-        >
-          {language} ↔
-        </button>
+        <button className="language" onClick={() => setLanguage(fa ? "EN" : "FA")}>{language} ↔</button>
       </header>
 
       <section className="hero" id="home">
         <div className="hero-content">
-          <div className="eyebrow">
-            <span /> BMW ENTHUSIASTS DESTINATION
-          </div>
-
-          <h1>
-            MORE THAN
-            <br />
-            <span>A MACHINE.</span>
-            <br />
-            A LEGACY.
-          </h1>
-
-          <p dir={fa ? "rtl" : "ltr"}>
-            {fa
-              ? "دنیای بی‌ام‌و؛ از مهندسی و تاریخچه تا بررسی تخصصی و مشخصات فنی."
-              : "Explore the engineering, history and performance behind every BMW."}
-          </p>
-
-          <a href="#cars" className="primary-btn">
-            {fa ? "کشف دنیای BMW" : "EXPLORE BMW"} →
-          </a>
+          <div className="eyebrow"><span /> {copy.heroEyebrow}</div>
+          <h1>{copy.heroLine1}<br /><span>{copy.heroLine2}</span><br />{copy.heroLine3}</h1>
+          <p>{copy.heroText}</p>
+          <a href="#cars" className="primary-btn">{copy.explore} <span aria-hidden="true">↗</span></a>
         </div>
-
-        <div className="hero-bottom">
-          <span>EST. FOR BMW LOVERS</span>
-          <span>PRECISION · PERFORMANCE · PASSION</span>
-        </div>
-      </section>
-
-      <section className="showcase-3d" id="3d-showcase">
-        <div className="section-heading">
-          <div>
-            <span className="section-label">{fa ? "تجربه سه‌بعدی" : "INTERACTIVE EXPERIENCE"}</span>
-            <h2>{fa ? "BMW را از هر زاویه ببین." : "MEET THE MACHINE."}</h2>
-          </div>
-          <span className="car-count">360° / 3D</span>
-        </div>
-        <Bmw3DViewer />
-        <p className="model-credit">3D model: “BMW M4 Competition M Package” by SRT Performance · CC BY 4.0 · <a href="https://sketchfab.com/3d-models/bmw-m4-competition-m-package-5c0a2dafb1ad408d9fc9eeef9aee531b" target="_blank" rel="noreferrer">View source</a></p>
+        <div className="hero-bottom"><span>EST. FOR BMW LOVERS</span><span>PRECISION · PERFORMANCE · PASSION</span></div>
       </section>
 
       <section className="intro" id="about">
-        <div>
-          <span className="section-label">WELCOME TO BMW DISTRICT</span>
-          <h2>
-            THE HOME OF
-            <br />
-            <span>BMW PASSION.</span>
-          </h2>
-        </div>
-        <p>
-          A destination built for people who don't just drive BMW.
-          They understand it. Discover generations, engines, technology,
-          performance and the stories behind the machines.
-        </p>
+        <div><span className="section-label">BMW DISTRICT</span><h2>{copy.introTitle}</h2></div>
+        <p>{copy.introText}</p>
+      </section>
+
+      <section className="showcase-3d" id="3d-showcase">
+        <div className="section-heading"><div><span className="section-label">{copy.about3d}</span><h2>{fa ? "از هر زاویه بررسی کن." : "MEET THE MACHINE."}</h2></div><span className="car-count">360° / 3D</span></div>
+        <Bmw3DViewer />
+        <p className="model-credit">{copy.about3dText} · <a href="https://sketchfab.com/3d-models/bmw-m4-competition-m-package-5c0a2dafb1ad408d9fc9eeef9aee531b" target="_blank" rel="noreferrer">3D model source</a></p>
       </section>
 
       <section className="cars-section" id="cars">
         <div className="section-heading">
-          <div>
-            <span className="section-label">EXPLORE THE LINEUP</span>
-            <h2>ICONIC MACHINES.</h2>
-          </div>
-          <span className="car-count">01 — 03</span>
+          <div><span className="section-label">{copy.lineup}</span><h2>{fa ? "مدل مناسب خودت را پیدا کن." : "ICONIC M MACHINES."}</h2></div>
+          <span className="car-count">0{visibleCars.length} / 03</span>
         </div>
-
-        <div className="car-grid">
-          {cars.map((car, index) => (
-            <article className="car-card" key={car.name}>
+        <div className="garage-tools">
+          <input aria-label={copy.search} value={query} onChange={event => setQuery(event.target.value)} placeholder={copy.search} />
+          <div className="filter-group">
+            <button className={filter === "all" ? "filter active" : "filter"} onClick={() => setFilter("all")}>{copy.all}</button>
+            <button className={filter === "sedan" ? "filter active" : "filter"} onClick={() => setFilter("sedan")}>{copy.sedan}</button>
+            <button className={filter === "coupe" ? "filter active" : "filter"} onClick={() => setFilter("coupe")}>{copy.coupe}</button>
+          </div>
+        </div>
+        {visibleCars.length === 0 ? <p className="empty-state">{copy.noResults}</p> : <div className="car-grid">
+          {visibleCars.map((car, index) => (
+            <article className="car-card" key={car.id}>
               <div className="car-image">
-                <img src={car.image} alt={car.name} />
-                <span className="car-tag">{car.tag}</span>
+                <img src={car.image} alt={car.name + " " + car.generation} loading="lazy" />
+                <span className="car-tag">{car.badge}</span>
+                <span className="generation-tag">{car.generation}</span>
               </div>
-
               <div className="car-info">
-                <span className="car-number">0{index + 1}</span>
-                <h3>{car.name}</h3>
-                <p>{car.subtitle}</p>
-
+                <span className="car-number">0{index + 1} / BMW M</span>
+                <h3>{car.name} <span>{car.generation}</span></h3>
+                <p>{fa ? car.fa : car.en}</p>
                 <div className="car-specs">
-                  <div>
-                    <small>POWER</small>
-                    <strong>{car.power}</strong>
-                  </div>
-                  <div>
-                    <small>ENGINE</small>
-                    <strong>{car.engine}</strong>
-                  </div>
-                  <div>
-                    <small>PRODUCTION</small>
-                    <strong>{car.year}</strong>
-                  </div>
+                  <div><small>{copy.power}</small><strong>{car.power}</strong></div>
+                  <div><small>{copy.engine}</small><strong>{car.engine}</strong></div>
+                  <div><small>{copy.years}</small><strong>{car.years}</strong></div>
                 </div>
-
-                <a href="#about" className="details-link">
-                  DISCOVER MODEL ↗
-                </a>
+                <div className="card-actions">
+                  <button className="details-link" onClick={() => setDetails(car)}>{copy.details} ↗</button>
+                  <button className={favorites.includes(car.id) ? "icon-action active" : "icon-action"} onClick={() => toggleList(car.id, favorites, setFavorites)} aria-pressed={favorites.includes(car.id)}>{favorites.includes(car.id) ? "♥" : "♡"} {copy.favorite}</button>
+                  <button className={compare.includes(car.id) ? "icon-action active" : "icon-action"} onClick={() => toggleList(car.id, compare, setCompare, 3)} aria-pressed={compare.includes(car.id)}>⇄ {copy.compare}</button>
+                </div>
+                <a className="image-credit" href={car.imageSource} target="_blank" rel="noreferrer">Photo: {car.imageCredit}</a>
               </div>
             </article>
           ))}
-        </div>
+        </div>}
+        {compare.length > 0 && <div className="compare-dock">
+          <span>{compare.length} / 3 {fa ? "مدل انتخاب شده" : "models selected"}</span>
+          <button className="primary-btn" disabled={compare.length < 2} onClick={() => setShowCompare(!showCompare)}>{copy.compareNow}</button>
+          <button className="clear-btn" onClick={() => {setCompare([]);setShowCompare(false);}}>{fa ? "پاک کردن" : "CLEAR"}</button>
+          {compare.length === 1 && <small>{copy.compareHint}</small>}
+        </div>}
+        {showCompare && selectedCars.length >= 2 && <div className="comparison">
+          <h3>{fa ? "مقایسه فنی" : "SPECIFICATION COMPARISON"}</h3>
+          <div className="comparison-scroll"><table><thead><tr><th>{fa ? "مشخصات" : "SPEC"}</th>{selectedCars.map(car => <th key={car.id}>{car.name} {car.generation}</th>)}</tr></thead><tbody>
+            {([[fa ? "قدرت" : "Power","power"],[fa ? "گشتاور" : "Torque","torque"],[fa ? "موتور" : "Engine","engine"],[fa ? "سیستم انتقال قدرت" : "Drivetrain","drive"],[fa ? "گیربکس" : "Transmission","gearbox"],[fa ? "بدنه" : "Body","body"],[fa ? "سال تولید" : "Production","years"]] as const).map(([label,key]) => <tr key={key}><th>{label}</th>{selectedCars.map(car => <td key={car.id}>{car[key]}</td>)}</tr>)}
+          </tbody></table></div>
+        </div>}
       </section>
 
-      <footer className="footer">
-        <div className="logo">
-          BMW<span> DISTRICT</span>
-        </div>
-        <p>BUILT FOR THE LOVE OF BMW.</p>
-        <small>© 2027 BMW DISTRICT — INDEPENDENT ENTHUSIAST PLATFORM</small>
-      </footer>
+      <footer className="footer"><div className="logo">BMW<span> DISTRICT</span></div><p>{copy.footer}</p><small>© 2027 BMW DISTRICT · INDEPENDENT ENTHUSIAST PLATFORM</small></footer>
+
+      {details && <div className="modal-backdrop" role="presentation" onClick={() => setDetails(null)}>
+        <section className="details-modal" role="dialog" aria-modal="true" aria-label={details.name + " " + details.generation} onClick={event => event.stopPropagation()}>
+          <button className="modal-close" onClick={() => setDetails(null)} aria-label="Close">×</button>
+          <img src={details.image} alt={details.name + " " + details.generation} />
+          <span className="section-label">{details.generation} · {details.years}</span>
+          <h2>{details.name} {details.generation}</h2>
+          <p>{fa ? details.fa : details.en}</p>
+          <div className="modal-specs"><div><small>{copy.power}</small><strong>{details.power}</strong></div><div><small>{fa ? "گشتاور" : "TORQUE"}</small><strong>{details.torque}</strong></div><div><small>{copy.engine}</small><strong>{details.engine}</strong></div><div><small>{fa ? "انتقال قدرت" : "DRIVETRAIN"}</small><strong>{details.drive}</strong></div><div><small>{fa ? "گیربکس" : "TRANSMISSION"}</small><strong>{details.gearbox}</strong></div><div><small>{fa ? "بدنه" : "BODY"}</small><strong>{details.body}</strong></div></div>
+          <a className="image-credit" href={details.imageSource} target="_blank" rel="noreferrer">Photo license and source ↗</a>
+        </section>
+      </div>}
     </main>
   );
 }
-
