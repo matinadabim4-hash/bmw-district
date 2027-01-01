@@ -28,7 +28,7 @@ const cars: Car[] = [
     engine: "3.0L S55 Twin-Turbo I6", drive: "Rear-wheel drive",
     gearbox: "6-speed manual / 7-speed M DCT",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/2015_BMW_M4_%28F82%29_coupe_%2824220553394%29.jpg/1280px-2015_BMW_M4_%28F82%29_coupe_%2824220553394%29.jpg",
-    imageCredit: "Michael Barera · CC BY-SA", imageSource: "https://commons.wikimedia.org/wiki/File:2015_BMW_M4_(F82)_coupe_(24220553394).jpg",
+    imageCredit: "Jeremy (jeremyg3030) · CC BY 2.0", imageSource: "https://commons.wikimedia.org/wiki/File:2015_BMW_M4_(F82)_coupe_(24220553394).jpg",
     badge: "THE M COUPE",
     en: "The F82 M4 is the two-door counterpart to the F80 M3, sharing its S55 powertrain but wearing a distinct coupe body.",
     fa: "نسل F82 از M4 همزاد کوپهٔ M3 F80 است؛ قوای محرکهٔ مشترک دارند اما بدنهٔ دودر و تناسبات متفاوتی ارائه می‌دهد."
