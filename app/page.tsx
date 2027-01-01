@@ -21,7 +21,7 @@ const cars = [
     power: "431 HP",
     engine: "3.0L S55",
     image:
-      "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1000",
+      "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1000",
     tag: "M POWER",
   },
   {
