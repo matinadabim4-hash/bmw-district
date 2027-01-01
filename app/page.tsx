@@ -93,6 +93,18 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="showcase-3d" id="3d-showcase">
+        <div className="section-heading">
+          <div>
+            <span className="section-label">{fa ? "تجربه سه‌بعدی" : "INTERACTIVE EXPERIENCE"}</span>
+            <h2>{fa ? "BMW را از هر زاویه ببین." : "MEET THE MACHINE."}</h2>
+          </div>
+          <span className="car-count">360° / 3D</span>
+        </div>
+        <Bmw3DViewer />
+        <p className="model-credit">3D model: “BMW M4 Competition M Package” by SRT Performance · CC BY 4.0 · <a href="https://sketchfab.com/3d-models/bmw-m4-competition-m-package-5c0a2dafb1ad408d9fc9eeef9aee531b" target="_blank" rel="noreferrer">View source</a></p>
+      </section>
+
       <section className="intro" id="about">
         <div>
           <span className="section-label">WELCOME TO BMW DISTRICT</span>
