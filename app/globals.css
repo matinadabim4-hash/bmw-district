@@ -53,6 +53,7 @@ img { display: block; max-width: 100%; }
   letter-spacing: .18em;
 }
 .navbar nav {
+  direction: ltr;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -80,7 +81,9 @@ img { display: block; max-width: 100%; }
     radial-gradient(ellipse at 78% 45%, rgba(22,140,255,.16), transparent 34%),
     linear-gradient(115deg, #090d14 0%, #0b1421 55%, #07090d 100%);
 }
-.hero-content { max-width: 760px; }
+.hero-content { max-width: 760px; direction: ltr; text-align: left; }
+.hero-content p[dir="rtl"] { direction: rtl; text-align: right; margin-left: auto; }
+.navbar nav[dir="rtl"] { direction: rtl; }
 .eyebrow, .section-label {
   color: #8e9bad;
   font-size: 11px;
