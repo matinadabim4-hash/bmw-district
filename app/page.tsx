@@ -16,7 +16,7 @@ const cars: Car[] = [
     body: "4-door sedan", power: "431 hp", torque: "550 Nm",
     engine: "3.0L S55 Twin-Turbo I6", drive: "Rear-wheel drive",
     gearbox: "6-speed manual / 7-speed M DCT",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/The_frontview_of_BMW_M3_%28F80%29.jpg/1280px-The_frontview_of_BMW_M3_%28F80%29.jpg",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/The_frontview_of_BMW_M3_%28F80%29.jpg/1280px-The_frontview_of_BMW_M3_%28F80%29.jpg",
     imageCredit: "Tokumeigakarinoaoshima · CC BY-SA 4.0", imageSource: "https://commons.wikimedia.org/wiki/File:The_frontview_of_BMW_M3_(F80).jpg",
     badge: "THE SPORT SEDAN",
     en: "The F80 M3 brings the S55 twin-turbo straight-six into a four-door performance sedan: track focus with everyday practicality.",
