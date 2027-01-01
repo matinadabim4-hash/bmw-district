@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Vehicle } from "@/lib/types";
+import type { Vehicle } from "./lib/types";
 export function VehicleCard({vehicle}:{vehicle:Vehicle}) {
   return <Link href={`/garage/${vehicle.slug}`} className="group overflow-hidden rounded-2xl border border-white/10 bg-[#10151d] transition hover:-translate-y-1 hover:border-blue-400/50">
     <div className="relative grid aspect-[16/10] place-items-center overflow-hidden bg-[radial-gradient(ellipse_at_50%_65%,#17375a,transparent_60%),linear-gradient(135deg,#151d28,#090c12)]">
